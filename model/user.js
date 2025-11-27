@@ -4,3 +4,4 @@ const userSchema = mongoose.Schema({
     surname : String
 })
 module.exports = mongoose.model('user', userSchema)
+

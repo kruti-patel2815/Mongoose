@@ -1,39 +1,44 @@
-let USER = require('../model/user')
+let USER = require('../model/users')
 
-exports.pageview = async(req,res)=>{
-    const data = await USER.find()
-    res.render('home.ejs', { data, editrecord: null })
+
+exports.pageview = async (req,res)=>{
+    res.render('login.ejs')
 }
 
 
 exports.createData = async(req,res)=>{
     const data = req.query
 
-    if(data.id != "")
-    {
-        await USER.findByIdAndUpdate(data.id,data)
-    }
-    else
-    {
-        await USER.create(data)
-    }
+    await USER.create(data)
+    
     res.redirect('/')
+
+    console.log(data);
+    
 }
+
+exports.loginCheck = async (req, res) => {
+    const {username , email , password } = req.query
+
+    const user = await USER.findOne({ username, email, password })
+
+
+
+    res.redirect('/dashboard')
+}
+
 
 exports.deleteData = async(req,res)=>{
     const deleteId = req.params.id
-
     await USER.findByIdAndDelete(deleteId)
-
     res.redirect('/')
 }
 
+
 exports.editData = async(req,res)=>{
     const editId = req.params.id
-
-    const editrecord = await USER.findById(editId)
-
+    
     const data = await USER.find()
 
-    res.render('home.ejs',{editrecord,data})
+    res.render('login.ejs',{data})
 }
